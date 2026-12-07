@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Для Арины</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14040c;--wine:#7a1236;--sky:#8fd3ff;--lav:#c9b6f2;--t:#fdeff7}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--t);font:17px/1.5 Nunito,system-ui,sans-serif;overflow:hidden}
+[hidden]{display:none!important}
+canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.s{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;overflow-y:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));opacity:0;transform:scale(1.08);filter:blur(14px);pointer-events:none;transition:opacity .9s,transform .9s,filter .9s}
+.s>:first-child{margin-top:auto}.s>:last-child{margin-bottom:auto}
+.s.on{opacity:1;transform:none;filter:none;pointer-events:auto}
+.s.on>*{animation:up .7s both}.s.on>:nth-child(2){animation-delay:.15s}.s.on>:nth-child(3){animation-delay:.3s}.s.on>:nth-child(n+4){animation-delay:.45s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+h1{font:20px/1.5 'Press Start 2P',monospace;color:var(--lav);text-shadow:3px 3px 0 var(--wine);margin:.4em 0}
+p{max-width:340px;margin:.5em 0}
+button{font:11px/1.6 'Press Start 2P',monospace;color:var(--t);background:var(--wine);border:3px solid var(--lav);padding:14px 18px;margin-top:22px;cursor:pointer;box-shadow:4px 4px 0 #000}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.no{animation:sh .35s}@keyframes sh{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.i{width:30px;height:30px;fill:currentColor}
+.big{width:80px;height:80px;color:#e0305f;animation:bt 1.2s steps(2) infinite!important}
+@keyframes bt{50%{transform:scale(1.18)}}
+#qo button{display:block;width:100%;max-width:320px;margin:12px auto 0}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:360px;margin-top:14px}
+.c{position:relative;aspect-ratio:1;transform-style:preserve-3d;transition:transform .7s;cursor:pointer}
+.c.f{transform:rotateY(180deg)}
+.c>div{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;border:3px solid var(--lav);background:var(--wine);font-size:14px;line-height:1.3}
+.c>.b{transform:rotateY(180deg);background:#1b2748;border-color:var(--sky)}
+.ph{display:flex;gap:14px;justify-content:center;margin:10px 0 18px}
+.p{background:#f6eef2;padding:7px 7px 24px;width:140px;box-shadow:4px 4px 0 #000;transform:rotate(-4deg)}
+.p+.p{transform:rotate(3deg)}.p img{width:100%;display:block}
+.tl p b{color:var(--sky)}
+#lt{white-space:pre-line;text-align:left;min-height:17em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z"/></symbol>
+<symbol id="sparkle" viewBox="0 0 24 24"><path d="M12 2l2 7 7 3-7 3-2 7-2-7-7-3 7-3z"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></symbol>
+</defs></svg>
+<canvas id="cv"></canvas>
+<audio id="m" src="music.mp3" loop></audio>
+
+<section class="s on">
+<svg class="i big"><use href="#heart"/></svg>
+<h1 style="font-size:28px">Арина</h1>
+<p>Маленькая история о тебе — моей любимой</p>
+<button id="st">Начать</button>
+</section>
+
+<section class="s">
+<svg class="i"><use href="#sparkle"/></svg>
+<p id="dt" style="font-size:22px;min-height:5em"></p>
+<button id="db" hidden>Дальше</button>
+</section>
+
+<section class="s">
+<h1 id="qn" style="font-size:13px"></h1>
+<p id="qt" style="font-size:21px"></p>
+<div id="qo"></div>
+</section>
+
+<section class="s">
+<h1>Тайные карточки</h1>
+<p>Нажми на каждую</p>
+<div class="g" id="g"></div>
+<button id="kn" hidden>Дальше</button>
+</section>
+
+<section class="s tl">
+<h1>Наша история</h1>
+<div class="ph"><div class="p"><img src="photo1.jpg" alt=""></div><div class="p"><img src="photo2.jpg" alt=""></div></div>
+<p><b>19 ноября.</b> Мы познакомились случайно. Я хотел взять тебя за руку, но стеснялся — хотя ты уже тогда казалась мне удивительной.</p>
+<p><b>Вторая встреча.</b> Ты сама поцеловала меня первой. Я покраснел, а внутри у меня всё стало немного счастливее.</p>
+<p><b>24 ноября.</b> Я предложил быть вместе — в подъезде. Так началась наша история, которую я хочу продолжать каждый день.</p>
+<p><b>2027.</b> Наш план — съехаться и наполнить один дом твоим смехом, уютом и нашими маленькими привычками.</p>
+<button id="tn">Дальше</button>
+</section>
+
+<section class="s">
+<h1>Для тебя</h1>
+<p id="lt"></p>
+<button id="lb" hidden>Я тоже тебя люблю</button>
+<p id="end" hidden>Мы вместе <b id="dd"></b>. А впереди целый год, и я хочу провести его с тобой.</p>
+</section>
+
+<script>
+const C={start:'2026-11-24'};
+const $=q=>document.querySelector(q),S=[...document.querySelectorAll('.s')];
+let cur=0;
+const go=n=>{S[cur].classList.remove('on');cur=n;S[n].classList.add('on');S[n].scrollTop=0;H[n]&&H[n]()};
+const pl=n=>n%10==1&&n%100!=11?'день':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'дня':'дней';
+function ty(el,t,cb){el.textContent='';let i=0;clearInterval(ty.t);ty.t=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(ty.t);cb&&cb()}},34)}
+
+/* сердечки */
+const cv=$('#cv'),x=cv.getContext('2d'),P=['#7a1236','#b3174f','#8fd3ff','#c9b6f2','#e0305f'],B=['01100110','11111111','11111111','01111110','00111100','00011000'];
+let W,Ht,hs=[];
+const rs=()=>{W=cv.width=innerWidth>>2;Ht=cv.height=innerHeight>>2};
+const mk=r=>({x:Math.random()*W,y:r?Ht+10:Math.random()*Ht,k:1+(Math.random()*2|0),v:.1+Math.random()*.25,c:P[Math.random()*P.length|0],a:.25+Math.random()*.5,p:Math.random()*6});
+function burst(n){for(let i=0;i<n;i++){const h=mk(1);h.v*=4;h.a=.9;h.big=1;h.y=Ht+Math.random()*40;hs.push(h)}}
+function dr(){x.clearRect(0,0,W,Ht);hs.forEach(h=>{h.y-=h.v;h.p+=.03;x.globalAlpha=h.a;x.fillStyle=h.c;const px=Math.round(h.x+Math.sin(h.p)*3),py=Math.round(h.y);B.forEach((r,j)=>[...r].forEach((c,i)=>c>0&&x.fillRect(px+i*h.k,py+j*h.k,h.k,h.k)));if(h.y<-20){h.big?h.dead=1:Object.assign(h,mk(1))}});hs=hs.filter(h=>!h.dead);requestAnimationFrame(dr)}
+rs();addEventListener('resize',rs);for(let i=0;i<36;i++)hs.push(mk());dr();
+
+/* диалог */
+const L=['Привет, моя Арина.','Я сделал это для тебя — с мыслями о твоей улыбке и о каждом нашем моменте.','Здесь спрятаны маленькие загадки, комплименты и кое-что очень важное.','Готова заглянуть внутрь?'];
+let li=0;
+function dlg(){const b=$('#db');b.hidden=1;ty($('#dt'),L[li],()=>{b.textContent=li<L.length-1?'Дальше':'Поехали';b.hidden=0})}
+$('#db').onclick=()=>{li<L.length-1?(li++,dlg()):go(2)};
+
+/* загадки */
+const Q=[['Где я предложил тебе быть моей?',['На мосту','В подъезде','В кино'],1],['Кто из нас первым поцеловал при встрече?',['Я','Ты'],1],['Какой цвет прячется в сердечках на фоне — тёплый, глубокий и похожий на румянец?',['Бордовый','Лимонный','Бирюзовый'],0],['Какие три твоих цвета я собрал в этих сердечках?',['Бордовый, небесный и лавандовый','Розовый, жёлтый и зелёный','Чёрный, белый и серый'],0]];
+let qi=0;
+function rid(){const q=Q[qi],o=$('#qo');$('#qn').textContent='Загадка '+(qi+1)+' из '+Q.length;$('#qt').textContent=q[0];o.innerHTML='';
+q[1].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{if(i==q[2]){burst(15);++qi<Q.length?rid():go(3)}else{b.classList.add('no');b.textContent='Хм… ещё раз';setTimeout(()=>b.classList.remove('no'),400)}};o.append(b)})}
+
+/* карточки */
+const K=[['star','Твоя улыбка','Она умеет за одну секунду сделать мой день светлее.'],['sparkle','Твоя красота','Ты красивая не только внешне — в тебе есть особенный свет, к которому хочется возвращаться.'],['heart','Твоя нежность','Рядом с тобой мне спокойно, тепло и хочется быть лучше.'],['sun','Твоя смелость','Ты поцеловала первой — и подарила нам момент, который я никогда не забуду.'],['moon','Твои цвета','Бордовый, небесный и лавандовый — теперь они живут даже в сердечках на фоне, потому что это твои цвета.'],['home','Ты — мой дом','С тобой даже обычный день становится местом, куда хочется возвращаться.']];
+let op=0;
+$('#g').innerHTML=K.map(k=>`<div class="c"><div><svg class="i"><use href="#${k[0]}"/></svg><span>?</span></div><div class="b"><b>${k[1]}</b><span>${k[2]}</span></div></div>`).join('');
+document.querySelectorAll('.c').forEach(c=>c.onclick=()=>{if(!c.classList.contains('f')){c.classList.add('f');if(++op==K.length)$('#kn').hidden=0}});
+$('#kn').onclick=()=>go(4);$('#tn').onclick=()=>go(5);
+
+/* письмо */
+const LT=`Арина, моя киса и моё солнышко.
+
+Мы познакомились случайно, но я до сих пор думаю, что это была одна из самых красивых случайностей в моей жизни. Я хотел взять тебя за руку, хотел поцеловать, но стеснялся — рядом с тобой мне было слишком важно всё сделать правильно.
+
+А на второй встрече ты сама поцеловала меня первой. Я покраснел, как мальчишка, и в тот момент понял, насколько сильно ты мне нравишься.
+
+Ты красивая, нежная, смелая и настоящая. Мне нравится твоя улыбка, твой голос, твой характер и то, как рядом с тобой даже обычные минуты становятся особенными.
+
+Спасибо, что ты рядом. Я очень сильно тебя люблю и хочу беречь нашу историю.
+
+Твой Артём`;
+function fin(){const d=Math.max(1,Math.floor((Date.now()-new Date(C.start))/864e5));$('#dd').textContent=d+' '+pl(d);ty($('#lt'),LT,()=>$('#lb').hidden=0)}
+$('#lb').onclick=()=>{burst(120);$('#lb').hidden=1;$('#end').hidden=0};
+$('#st').onclick=()=>{$('#m').play().catch(()=>{});burst(30);go(1)};
+const H={1:dlg,2:rid,5:fin};
+</script></body></html>
