@@ -22,6 +22,7 @@ button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
 .big{width:80px;height:80px;color:#e0305f;animation:bt 1.2s steps(2) infinite!important}
 @keyframes bt{50%{transform:scale(1.18)}}
 #qo button{display:block;width:100%;max-width:320px;margin:12px auto 0}
+#db.reserve{display:block!important;visibility:hidden;pointer-events:none}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:360px;margin-top:14px}
 .c{position:relative;aspect-ratio:1;transform-style:preserve-3d;transition:transform .7s;cursor:pointer}
 .c.f{transform:rotateY(180deg)}
@@ -108,7 +109,7 @@ rs();addEventListener('resize',rs);for(let i=0;i<36;i++)hs.push(mk());dr();
 /* диалог */
 const L=['Привет, моя Арина.','Я сделал это для тебя — с мыслями о твоей улыбке и о каждом нашем моменте.','Здесь спрятаны маленькие загадки, комплименты и кое-что очень важное.','Готова заглянуть внутрь?'];
 let li=0;
-function dlg(){const b=$('#db');b.hidden=1;ty($('#dt'),L[li],()=>{b.textContent=li<L.length-1?'Дальше':'Поехали';b.hidden=0})}
+function dlg(){const b=$('#db');b.hidden=1;b.classList.add('reserve');ty($('#dt'),L[li],()=>{b.textContent=li<L.length-1?'Дальше':'Поехали';b.classList.remove('reserve');b.hidden=0})}
 $('#db').onclick=()=>{li<L.length-1?(li++,dlg()):go(2)};
 
 /* загадки */
